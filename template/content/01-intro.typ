@@ -1,4 +1,4 @@
-#import "../pzai-thesis-unofficial.typ": subfigures
+#import "@preview/pzai-thesis-unofficial:0.1.0": subfigures
 
 #import "@preview/algorithmic:1.0.7"
 #import algorithmic: algorithm-figure, style-algorithm
