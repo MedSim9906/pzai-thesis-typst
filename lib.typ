@@ -66,6 +66,8 @@
 
   body,
 ) = {
+  // ==================== General Setup ====================
+
   let (icon, accent) = if university == universities.HM {
     let img = image("images/HM_Logo.svg", height: 3em)
     (img, rgb("#fc5555").darken(20%))
@@ -79,12 +81,13 @@
     (none, black)
   }
 
+  // --- Code blocks ---
   show: codly.lang-set_(languages: codly-languages)
   show: codly.theme("one-light", stroke: 0.8pt + gray, radius: 4pt)
   show: codly.number-set_(numbering: "1")
   show raw.where(block: true): codly.new
 
-  // Configuration of the Headings
+  // --- Headings ---
   show heading.where(level: 1): it => {
     set par(
       first-line-indent: 0em,
@@ -131,6 +134,7 @@
     it.body
   })
 
+  // --- Links ---
   show link: it => context {
     if type(it.dest) == str {
       text(fill: blue, it)
@@ -139,33 +143,34 @@
     }
   }
 
+  // --- Glossary ---
   show: if glossary != none { make-glossary } else { it => it }
 
-  // Page setup
+  // --- General Page Setup ---
   set page(
     paper: "a4",
     margin: (
-      inside: 22.5mm, // 5mm binding offset + 17.5mm
+      inside: 22.5mm,
       outside: 17.5mm,
       top: 22.4mm,
       bottom: 19.6mm,
     ),
   )
 
-  // Figure numbering
+  // --- Figures ---
   set figure(numbering: n => numbering("1.1", counter(heading).get().first(), n))
 
   // ==================== COVER PAGE ====================
   let muted = luma(90)
   let rule(width: 100%, weight: 0.6pt) = line(length: width, stroke: weight + accent)
-  let spaced(body) = text(tracking: 0.12em, body)
+  let spaced(body) = text(tracking: 0.2em, body)
 
   page(numbering: none)[
     #set align(center)
     #set par(justify: false, leading: 0.6em)
     #v(1fr)
 
-    // --- Title block, framed by double rules ---
+    // --- Framed Title block ---
     #rule(weight: 1.5pt)
     #v(-0.55em)
     #rule(weight: 0.5pt)
@@ -187,7 +192,7 @@
     #v(-0.55em)
     #rule(weight: 1.5pt)
 
-    #v(1.6fr)
+    #v(2fr)
 
     // --- Submission statement ---
     #text(size: 15pt)[
@@ -235,8 +240,6 @@
   pagebreak()
 
   // ==================== VERSO / APPROVAL PAGE ====================
-  set page(numbering: none)
-
   if published [
     #v(4cm)
     #text(size: 10pt)[
@@ -265,21 +268,24 @@
 
   pagebreak()
 
+  // ==================== ACKNOWLEDGEMENTS ====================
+
   if acknowledgements != none {
     text(size: 15pt, weight: "bold")[Acknowledgements]
     v(1em)
     acknowledgements
-    pagebreak()
+    pagebreak(to: "odd")
   }
 
-  // ==================== Content page ====================
+  // ==================== TABLE OF CONTENTS ====================
 
   set page(numbering: "i")
-  // counter(page).update(1)
 
-  show outline.entry.where(
-    level: 1,
-  ): set block(above: 1.2em)
+  show outline.entry.where(level: 1): it => {
+    set block(above: 1.5em)
+    set text(weight: "bold")
+    it
+  }
 
   outline()
 
